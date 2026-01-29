@@ -54,11 +54,14 @@ function updateDisplay(){
 
 nums.forEach((button) => {
     button.addEventListener("click", () => {
-        if (button.textContent === "." && num1.includes(".")) {
-            return;
-        }
-        else{
-            !hasOperator ? num1 += button.textContent : num2 += button.textContent;
+        const val = button.textContent;
+        
+        if (!hasOperator) {
+            if (val === "." && num1.includes(".")) return;
+            num1 += val;
+        } else {
+            if (val === "." && num2.includes(".")) return;
+            num2 += val;
         }
         updateDisplay();
     });
@@ -86,3 +89,10 @@ ops.forEach((button) => {
 });
 
 
+clear.addEventListener("click", () => {
+    num1 = "";
+    num2 = "";
+    op = "";
+    hasOperator = false;
+    display.textContent = "0";
+});
