@@ -5,6 +5,11 @@
 }
 
 body{
+    background-image: url(./images/back.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -12,13 +17,17 @@ body{
     align-content: space-between;
     padding: 40px;
     background-color: rgb(207, 182, 161);
+    gap: 20px;
 }
 
 #header{
     padding: 20px;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 800;
-    font-size: 45px;
+    font-size: 35px;
+    background-color: black;
+    color: white;
+    border-radius: 50px;
 }
 #calculator{
     display: flex;
@@ -27,7 +36,7 @@ body{
     justify-content: center;
     padding: 5px;
     border-radius: 10px;
-    box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.8);
     background-color: rgb(45, 55, 72);
     height: 480px;
     width: 330px;
@@ -115,4 +124,33 @@ button{
 button:hover{
     cursor: pointer;
     filter: brightness(1.1);
+}
+
+footer {
+    margin-top: 20px; 
+}
+
+.github-link {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    color: #2d3748; 
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+.github-link i {
+    font-size: 24px; 
+}
+
+
+.github-link:hover {
+    color: #000;
+    background-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px);
 }

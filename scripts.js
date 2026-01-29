@@ -1,3 +1,15 @@
+
+let num1 = "";
+let num2 = "";
+let op = ""; 
+let hasOperator = false;
+
+
+const display = document.querySelector("#p-disp");
+const nums = document.querySelectorAll(".num");
+const ops = document.querySelectorAll(".op");
+const clear = document.querySelector("#clear");
+
 function add(a, b){
     return a + b;
 }
@@ -15,17 +27,18 @@ function divide(a, b){
 }
 
 
-let num1, num2, op, ans;
-
-let display = document.querySelector("#display");
 
 function operate(n1, n2, op){
+
+    n1 = Number.parseFloat(n1);
+    n2 = Number.parseFloat(n2);
+
     switch(op){
         case '+':
             return add(n1, n2);
         case '-':
             return subtract(n1, n2);
-        case 'X':
+        case 'x':
             return multiply(n1, n2);
         case '/':
             return divide(n1, n2);
@@ -35,25 +48,41 @@ function operate(n1, n2, op){
 
 }
 
-function getNum(){
-    let nums = document.querySelectorAll(".num")
-
-    nums.forEach((button) => {
-        button.addEventListener("click", () => {
-            return Number.parseFloat(button.textContent);
-        })
-    })
+function updateDisplay(){
+    display.textContent = `${num1} ${op} ${num2}`.trim();
 }
 
-function getOp(){
-    let ops = document.querySelectorAll(".op")
+nums.forEach((button) => {
+    button.addEventListener("click", () => {
+        if (button.textContent === "." && num1.includes(".")) {
+            return;
+        }
+        else{
+            !hasOperator ? num1 += button.textContent : num2 += button.textContent;
+        }
+        updateDisplay();
+    });
+});
 
-    ops.forEach((button) => {
-        button.addEventListener("click", () => {
-            return button.textContent;
-        })
-    })
-}
 
+ops.forEach((button) => {
+    button.addEventListener("click", () => {
+        op = button.textContent;
+        updateDisplay();
+        if(num1 === ''){
+            return;
+        }
+        else{
+            hasOperator = true;
+            let result;
+            if(button.textContent === '='){
+                result = operate(num2, num1, op);
+                display.textContent = result;
+            }
+        }
+       
+
+    });
+});
 
 
