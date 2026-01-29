@@ -113,6 +113,12 @@ body{
     width: 66px;
 }
 
+#eq{
+    background-color: rgb(82, 102, 53);
+    height: 66px;
+    width: 66px;
+}
+
 button{
     color: white;
     border-radius: 10px;

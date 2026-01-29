@@ -9,6 +9,7 @@ const display = document.querySelector("#p-disp");
 const nums = document.querySelectorAll(".num");
 const ops = document.querySelectorAll(".op");
 const clear = document.querySelector("#clear");
+const equal = document.querySelector("#eq");
 
 function add(a, b){
     return a + b;
@@ -23,7 +24,7 @@ function multiply(a, b){
 }
 
 function divide(a, b){
-    return b === 0 ? 'ERROR Division by 0': a / b;
+    return b === 0 ? 'Nuh uh! 😉': a / b;
 }
 
 
@@ -56,12 +57,22 @@ nums.forEach((button) => {
     button.addEventListener("click", () => {
         const val = button.textContent;
         
-        if (!hasOperator) {
-            if (val === "." && num1.includes(".")) return;
-            num1 += val;
+        if (val === ".") {
+            if (!hasOperator) {
+                if (num1 === "") {
+                    num1 = "0.";
+                } else if (!num1.includes(".")) {
+                    num1 += ".";
+                }
+            } else {
+                if (num2 === "") {
+                    num2 = "0.";
+                } else if (!num2.includes(".")) {
+                    num2 += ".";
+                }
+            }
         } else {
-            if (val === "." && num2.includes(".")) return;
-            num2 += val;
+            !hasOperator ? num1 += val : num2 += val;
         }
         updateDisplay();
     });
@@ -70,24 +81,32 @@ nums.forEach((button) => {
 
 ops.forEach((button) => {
     button.addEventListener("click", () => {
+       if (num1 === "") return;
+
+        if (num2 !== "") {
+            const result = getFormattedResult(num1, num2, op);
+            num1 = result.toString();
+            num2 = "";
+        }
+
         op = button.textContent;
+        hasOperator = true;
         updateDisplay();
-        if(num1 === ''){
-            return;
-        }
-        else{
-            hasOperator = true;
-            let result;
-            if(button.textContent === '='){
-                result = operate(num2, num1, op);
-                display.textContent = result;
-            }
-        }
-       
 
     });
 });
 
+equal.addEventListener("click", () => {
+    if (num1 !== "" && num2 !== "" && op !== "") {
+        const result = getFormattedResult(num1, num2, op);
+        display.textContent = result;
+
+        num1 = result.toString();
+        num2 = "";
+        op = "";
+        hasOperator = false;
+    }
+});
 
 clear.addEventListener("click", () => {
     num1 = "";
@@ -96,3 +115,11 @@ clear.addEventListener("click", () => {
     hasOperator = false;
     display.textContent = "0";
 });
+
+function getFormattedResult(n1, n2, operator) {
+    let result = operate(n1, n2, operator);
+
+    if (typeof result === 'string') return result;
+
+    return Number(result.toFixed(2));
+}
